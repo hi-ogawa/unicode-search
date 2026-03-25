@@ -1,5 +1,19 @@
 # unicode-search PRD
 
+## Chore
+
+- [ ] align tool/config/infra with ytsub-v5
+  - [ ] tsconfig: adopt `verbatimModuleSyntax`, `noUnusedLocals`, `noUnusedParameters`; drop default-value flags and empty `references`
+  - [ ] add explicit `.tsx` extensions to all local imports
+  - [ ] switch `SearchBar` from `forwardRef` to React 19 ref-as-prop
+  - [ ] simplify Tailwind token bridging so utilities work as `bg-surface-0` instead of `bg-[var(--surface-0)]`
+- [ ] bump dependencies to match ytsub-v5 levels (React 19.2.4, TS 6, Vite 8, Tailwind 4.2)
+- [ ] deploy SPA on Cloudflare
+- [ ] check data/unicode-search.json is included in production build (`publicDir: false` + `import.meta.url` asset resolution)
+- [ ] add build-data script to repo (`scripts/build_data.py` referenced in MVP but not checked in)
+- [ ] add list virtualization for unfiltered "All" view (9k+ DOM nodes)
+- [ ] setup CLAUDE.md and AGENTS.md
+
 ## MVP
 
 - [ ] SPA with single search box, always focused
