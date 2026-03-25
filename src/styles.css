@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface-0: #f4efe7;
+  --color-surface-raised: rgb(255 252 247 / 88%);
+  --color-surface-glass: rgb(255 250 244 / 72%);
+  --color-line-soft: rgb(108 81 44 / 0.12);
+  --color-line-strong: rgb(108 81 44 / 0.22);
+  --color-ink-1: #20180e;
+  --color-ink-2: #574836;
+  --color-ink-3: #87735b;
+  --color-accent: #2c5aa0;
+  --color-accent-ink: #f8fbff;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line-soft);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: "IBM Plex Sans", "Aptos", "Segoe UI", sans-serif;
+    background: var(--color-surface-0);
+    color: var(--color-ink-1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 28%, white);
+  }
+}
