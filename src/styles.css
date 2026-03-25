@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface-0: var(--surface-0);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-glass: var(--surface-glass);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  --surface-0: #f4efe7;
+  --surface-raised: rgb(255 252 247 / 88%);
+  --surface-glass: rgb(255 250 244 / 72%);
+  --line-soft: rgb(108 81 44 / 0.12);
+  --line-strong: rgb(108 81 44 / 0.22);
+  --ink-1: #20180e;
+  --ink-2: #574836;
+  --ink-3: #87735b;
+  --accent: #2c5aa0;
+  --accent-ink: #f8fbff;
+}
+
+@layer base {
+  * {
+    border-color: var(--line-soft);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: "IBM Plex Sans", "Aptos", "Segoe UI", sans-serif;
+    background: var(--surface-0);
+    color: var(--ink-1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 28%, white);
+  }
+}

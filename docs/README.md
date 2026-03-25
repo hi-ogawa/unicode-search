@@ -140,5 +140,152 @@ write a build script that:
 
 ## tech
 
-- TBD (leaning lightweight: single HTML or Preact)
-- static JSON data files bundled in
+- React 19 + TypeScript
+- Vite for app dev/build
+- Tailwind CSS v4 for styling
+- static JSON data loaded client-side from `data/unicode-search.json`
+- repo/tooling baseline follows `~/code/personal/ytsub-v5` where it makes sense:
+  React entrypoint shape, Vite app bootstrap, Tailwind v4 setup, `src/` layout
+- intentionally simpler than `ytsub-v5`: no router, no server, no RPC, no UI library for MVP
+
+## frontend architecture plan
+
+### goals
+
+- keep the first SPA extremely small and fast to iterate on
+- optimize for keyboard-first search/copy workflow
+- avoid premature search/indexing complexity while the dataset is only 9,408 entries
+
+### app shape
+
+single-page React app with one primary stateful shell:
+
+- `App` owns loaded data, query string, selected category, active result index, and copy feedback
+- presentational child components split by responsibility:
+  - `SearchBar`
+  - `CategorySidebar`
+  - `ResultList`
+  - `ResultCard`
+
+recommended file layout:
+
+```text
+src/
+  index.tsx
+  app.tsx
+  styles.css
+  components/
+    search-bar.tsx
+    category-sidebar.tsx
+    result-list.tsx
+    result-card.tsx
+  lib/
+    search.ts
+    clipboard.ts
+    unicode.ts
+```
+
+### data loading
+
+- keep `data/unicode-search.json` as a static asset rather than bundling it into application JS
+- fetch once on startup
+- after load, derive lightweight client-only fields for filtering:
+  - normalized search text: `name + keywords + latex + cp`, lowercased
+  - category counts
+- no backend, no persistence, no worker for MVP
+
+reasoning:
+
+- the JSON is already ~1.3 MB; separating it from the JS bundle keeps initial app code small
+- 9,408 entries is small enough for in-memory filtering without specialized infra
+
+### search model
+
+search should match against:
+
+- `name`
+- `keywords`
+- `latex`
+- `cp`
+
+MVP matching strategy:
+
+- lowercase normalization
+- substring match with `String.includes()`
+- category filter applied alongside text search
+- preserve dataset order initially instead of adding ranking/fuzzy logic
+
+defer for later unless the UX proves weak:
+
+- fuzzy search
+- weighted ranking
+- token scoring
+- Web Worker indexing
+
+### interaction model
+
+- search input is mounted at the top and auto-focused on load
+- typing updates results immediately
+- up/down arrows move the active result
+- `Enter` copies the active result's `char`
+- clicking a result copies immediately
+- copy success shows brief inline feedback
+- category selection filters results without clearing the current query
+
+### layout
+
+desktop:
+
+- left sidebar for category browsing
+- main content area for search input, result count, and results list
+
+mobile:
+
+- category list collapses into a horizontal scrollable filter row above results
+- same search/copy behavior as desktop
+
+the sidebar/category UI should be driven by the dataset, not hardcoded from the earlier README examples. current generated categories are:
+
+- `Symbols`
+- `Emoji`
+- `Latin`
+- `Math Alphanumeric`
+- `Math`
+- `Arrows`
+- `Numbers`
+- `Greek`
+- `Punctuation`
+- `Geometric`
+- `Box Drawing`
+- `Combining`
+- `Letterlike`
+- `Currency`
+- `LaTeX`
+
+### styling direction
+
+- Tailwind CSS v4 via `@import "tailwindcss"` in `src/styles.css`
+- define a small token set in CSS variables for colors, radius, spacing accents
+- preserve an intentional visual identity instead of generic white-card SaaS UI
+- prioritize dense, readable result rows over decorative chrome
+
+### implementation order
+
+1. bootstrap repo with Vite + React + TypeScript + Tailwind v4
+2. load and type the static JSON dataset
+3. build shell layout with search input, sidebar, and results pane
+4. implement client-side filtering and category counts
+5. add keyboard navigation and clipboard copy flow
+6. tune result row layout and responsive behavior
+7. verify the full MVP checklist from `docs/prd.md`
+
+### explicit non-goals for MVP
+
+- fuzzy search engine
+- server-side rendering
+- backend or API
+- auth/accounts
+- virtualized list
+- category taxonomy redesign in the frontend layer
+
+if category quality or payload size becomes a problem, fix that in the data pipeline after the first usable SPA exists.
