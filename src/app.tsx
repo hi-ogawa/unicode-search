@@ -79,7 +79,9 @@ export function App() {
 
   useEffect(() => {
     if (activeIndex >= filteredEntries.length) {
-      setActiveIndex(filteredEntries.length === 0 ? 0 : filteredEntries.length - 1);
+      setActiveIndex(
+        filteredEntries.length === 0 ? 0 : filteredEntries.length - 1,
+      );
     }
   }, [activeIndex, filteredEntries.length]);
 
@@ -162,7 +164,9 @@ export function App() {
 
         <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
           <CategorySidebar
-            categories={loadState.status === "ready" ? loadState.categories : []}
+            categories={
+              loadState.status === "ready" ? loadState.categories : []
+            }
             selectedCategory={selectedCategory}
             totalCount={entries.length}
             onSelectCategory={handleCategoryChange}

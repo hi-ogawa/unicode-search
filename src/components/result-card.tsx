@@ -37,9 +37,7 @@ export function ResultCard({
           <span className="rounded-full bg-surface-0 px-2.5 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-3">
             {entry.category}
           </span>
-          <span className="font-mono text-sm text-ink-3">
-            {entry.cp}
-          </span>
+          <span className="font-mono text-sm text-ink-3">{entry.cp}</span>
         </div>
         <div className="text-lg font-semibold tracking-[-0.02em] text-ink-1">
           {entry.name}
@@ -60,7 +58,9 @@ export function ResultCard({
 
       <div className="col-span-2 flex items-end justify-between sm:col-span-1 sm:flex-col sm:items-end">
         <div className="text-sm text-ink-3">
-          {entry.keywords.length > 0 ? `${entry.keywords.length} keywords` : " "}
+          {entry.keywords.length > 0
+            ? `${entry.keywords.length} keywords`
+            : " "}
         </div>
         <span
           className={[

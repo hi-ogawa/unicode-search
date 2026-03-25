@@ -60,7 +60,10 @@ export function getCategoryCounts(entries: PreparedEntry[]): CategoryCount[] {
 
   return [...counts.entries()]
     .map(([category, count]) => ({ category, count }))
-    .sort((left, right) => right.count - left.count || left.category.localeCompare(right.category));
+    .sort(
+      (left, right) =>
+        right.count - left.count || left.category.localeCompare(right.category),
+    );
 }
 
 function prepareEntry(entry: UnicodeEntry): PreparedEntry {

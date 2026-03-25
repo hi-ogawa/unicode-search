@@ -7,7 +7,7 @@
   - [x] add explicit `.tsx` extensions to all local imports
   - [x] switch `SearchBar` from `forwardRef` to React 19 ref-as-prop
   - [x] simplify Tailwind token bridging so utilities work as `bg-surface-0` instead of `bg-[var(--surface-0)]`
-- [ ] setup vite-plus (vite, oxfmt, staged)
+- [x] setup vite-plus (vite, oxfmt, staged)
 - [x] bump dependencies to match ytsub-v5 levels (React 19.2.4, TS 6, Vite 8, Tailwind 4.2)
 - [ ] deploy SPA on Cloudflare
 - [x] check data/unicode-search.json is included in production build (`publicDir: false` + `import.meta.url` asset resolution)
