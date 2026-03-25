@@ -1,4 +1,4 @@
-import type { CategoryCount } from "../lib/search";
+import type { CategoryCount } from "../lib/search.ts";
 
 type CategorySidebarProps = {
   categories: CategoryCount[];
@@ -14,9 +14,9 @@ export function CategorySidebar({
   onSelectCategory,
 }: CategorySidebarProps) {
   return (
-    <aside className="rounded-[32px] border border-[var(--line-soft)] bg-[var(--surface-glass)] p-3 shadow-[0_24px_80px_rgba(32,24,14,0.08)] backdrop-blur lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:overflow-hidden">
+    <aside className="rounded-[32px] border border-line-soft bg-surface-glass p-3 shadow-[0_24px_80px_rgba(32,24,14,0.08)] backdrop-blur lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:overflow-hidden">
       <div className="mb-3 px-3 pt-2">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--ink-3)]">
+        <h2 className="text-sm font-semibold uppercase tracking-[0.22em] text-ink-3">
           Browse
         </h2>
       </div>
@@ -60,13 +60,13 @@ function CategoryButton({
       className={[
         "flex min-w-max items-center gap-3 rounded-[22px] border px-4 py-3 text-left transition lg:w-full",
         isActive
-          ? "border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_12%,white)] text-[var(--ink-1)] shadow-[0_8px_30px_rgba(44,90,160,0.12)]"
-          : "border-[var(--line-soft)] bg-[var(--surface-raised)] text-[var(--ink-2)] hover:border-[var(--line-strong)] hover:text-[var(--ink-1)]",
+          ? "border-accent bg-[color-mix(in_oklab,var(--color-accent)_12%,white)] text-ink-1 shadow-[0_8px_30px_rgba(44,90,160,0.12)]"
+          : "border-line-soft bg-surface-raised text-ink-2 hover:border-line-strong hover:text-ink-1",
       ].join(" ")}
       onClick={onClick}
     >
       <span className="truncate">{label}</span>
-      <span className="ml-auto rounded-full bg-[var(--surface-0)] px-2.5 py-1 text-xs text-[var(--ink-3)]">
+      <span className="ml-auto rounded-full bg-surface-0 px-2.5 py-1 text-xs text-ink-3">
         {count.toLocaleString()}
       </span>
     </button>

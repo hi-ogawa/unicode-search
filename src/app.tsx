@@ -5,10 +5,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { CategorySidebar } from "./components/category-sidebar";
-import { ResultList } from "./components/result-list";
-import { SearchBar } from "./components/search-bar";
-import { copyText } from "./lib/clipboard";
+import { CategorySidebar } from "./components/category-sidebar.tsx";
+import { ResultList } from "./components/result-list.tsx";
+import { SearchBar } from "./components/search-bar.tsx";
+import { copyText } from "./lib/clipboard.ts";
 import {
   DATASET_PATH,
   filterEntries,
@@ -16,7 +16,7 @@ import {
   loadEntries,
   type CategoryCount,
   type PreparedEntry,
-} from "./lib/search";
+} from "./lib/search.ts";
 
 type LoadState =
   | { status: "loading" }
@@ -138,22 +138,22 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--surface-0)] text-[var(--ink-1)]">
+    <div className="min-h-screen bg-surface-0 text-ink-1">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,208,122,0.18),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(73,112,255,0.14),_transparent_32%),linear-gradient(180deg,_rgba(255,255,255,0.84),_rgba(247,244,238,0.96))]" />
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-        <header className="mb-4 rounded-[28px] border border-[var(--line-soft)] bg-[var(--surface-glass)] px-4 py-4 shadow-[0_18px_60px_rgba(32,24,14,0.08)] backdrop-blur md:px-6">
+        <header className="mb-4 rounded-[28px] border border-line-soft bg-surface-glass px-4 py-4 shadow-[0_18px_60px_rgba(32,24,14,0.08)] backdrop-blur md:px-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[var(--ink-3)]">
+              <p className="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-ink-3">
                 Unicode Search
               </p>
-              <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[var(--ink-1)] sm:text-4xl">
+              <h1 className="text-3xl font-semibold tracking-[-0.04em] text-ink-1 sm:text-4xl">
                 Symbols, emoji, and LaTeX shortcuts for writing-heavy work.
               </h1>
             </div>
-            <div className="rounded-2xl border border-[var(--line-soft)] bg-[var(--surface-raised)] px-4 py-3 text-sm text-[var(--ink-2)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+            <div className="rounded-2xl border border-line-soft bg-surface-raised px-4 py-3 text-sm text-ink-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
               <div>{filteredEntries.length.toLocaleString()} matches</div>
-              <div className="text-[var(--ink-3)]">
+              <div className="text-ink-3">
                 {selectedCategory ?? "All categories"}
               </div>
             </div>
@@ -168,8 +168,8 @@ export function App() {
             onSelectCategory={handleCategoryChange}
           />
 
-          <main className="flex min-h-[70vh] flex-col rounded-[32px] border border-[var(--line-soft)] bg-[var(--surface-glass)] shadow-[0_24px_80px_rgba(32,24,14,0.08)] backdrop-blur">
-            <div className="border-b border-[var(--line-soft)] p-4 sm:p-5">
+          <main className="flex min-h-[70vh] flex-col rounded-[32px] border border-line-soft bg-surface-glass shadow-[0_24px_80px_rgba(32,24,14,0.08)] backdrop-blur">
+            <div className="border-b border-line-soft p-4 sm:p-5">
               <SearchBar
                 ref={inputRef}
                 query={query}
@@ -187,7 +187,7 @@ export function App() {
             </div>
 
             {loadState.status === "loading" ? (
-              <div className="flex flex-1 items-center justify-center p-8 text-[var(--ink-3)]">
+              <div className="flex flex-1 items-center justify-center p-8 text-ink-3">
                 Loading {DATASET_PATH}...
               </div>
             ) : null}
